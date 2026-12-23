@@ -9,7 +9,7 @@ Flask==1.1.4
 Jinja2==2.11.3
 itsdangerous==1.1.0
 MarkupSafe==2.0.1
-requests==2.31.0
+requests==2.33.0
 jsonmerge==1.9.2
 websockets==9.1
 websocket-client==1.8.0
