@@ -31,3 +31,9 @@ reports/
 
 # Team-authored final report included with the Combat Tank project.
 !projects/combat-tank-agent/report/Ali0x01_combat_tank_report.pdf
+
+# Selected central Q-learning results and report.
+!final-work/results/
+!final-work/results/evaluation_summary.csv
+!final-work/results/training_curve.png
+!final-work/report/central_q_learning_report.pdf

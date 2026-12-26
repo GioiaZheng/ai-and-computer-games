@@ -37,8 +37,9 @@ ai-and-computer-games/
 
 This repository tracks project code, bilingual lecture notes, course
 notebooks, both tournament agents, and the team-authored Combat Tank report.
-Raw course materials, intermediate checkpoints, experiment results, W&B runs,
-and third-party agents remain excluded from version control.
+The repository includes selected evaluation summaries, training curves and team reports.
+Raw course materials, intermediate checkpoints, full training logs, W&B runs and
+third-party agents remain outside version control.
 
 ## Selected Outcomes
 
@@ -130,6 +131,7 @@ python central_q_learning.py --episodes 8000 --seeds 5 --output-dir ../results
 
 The final-work implementation trains a centralized tabular Q-learning agent in
 a cooperative two-agent gridworld and generates evaluation tables and plots.
+See the [final report and per-seed results](final-work/README.md#results).
 
 ## Tested Environment
 
