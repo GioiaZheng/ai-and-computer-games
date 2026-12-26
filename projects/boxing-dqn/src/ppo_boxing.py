@@ -199,11 +199,6 @@ def build_vector_environment(args):
 
         factories.append(make_env)
     if args.vec_env == "subproc":
-        if args.external_probability > 0.0:
-            raise ValueError(
-                "Subprocess environments are restricted to random opponents; "
-                "use --vec-env dummy when external agents are enabled."
-            )
         return SubprocVecEnv(factories, start_method=args.start_method)
     return DummyVecEnv(factories)
 
@@ -229,23 +224,25 @@ def train(args):
     if args.resume:
         model = PPO.load(args.resume, env=env, device=args.device)
         model.verbose = 1
-        model.ent_coef = args.entropy_coefficient
-        model.learning_rate = args.learning_rate
-        model.lr_schedule = FloatSchedule(args.learning_rate)
-        for parameter_group in model.policy.optimizer.param_groups:
-            parameter_group["lr"] = args.learning_rate
+        if args.entropy_coefficient is not None:
+            model.ent_coef = args.entropy_coefficient
+        if args.learning_rate is not None:
+            model.learning_rate = args.learning_rate
+            model.lr_schedule = FloatSchedule(args.learning_rate)
+            for parameter_group in model.policy.optimizer.param_groups:
+                parameter_group["lr"] = args.learning_rate
     else:
         model = PPO(
             "CnnPolicy",
             env,
-            learning_rate=args.learning_rate,
+            learning_rate=2.5e-4 if args.learning_rate is None else args.learning_rate,
             n_steps=args.n_steps,
             batch_size=args.batch_size,
             n_epochs=args.n_epochs,
             gamma=args.gamma,
             gae_lambda=args.gae_lambda,
             clip_range=args.clip_range,
-            ent_coef=args.entropy_coefficient,
+            ent_coef=0.01 if args.entropy_coefficient is None else args.entropy_coefficient,
             vf_coef=args.value_coefficient,
             max_grad_norm=args.max_grad_norm,
             seed=args.seed,
@@ -278,11 +275,11 @@ def parse_args():
     parser.add_argument("--n-steps", type=int, default=1024)
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--n-epochs", type=int, default=4)
-    parser.add_argument("--learning-rate", type=float, default=2.5e-4)
+    parser.add_argument("--learning-rate", type=float, help="Override the saved rate on resume")
     parser.add_argument("--gamma", type=float, default=0.99)
     parser.add_argument("--gae-lambda", type=float, default=0.95)
     parser.add_argument("--clip-range", type=float, default=0.1)
-    parser.add_argument("--entropy-coefficient", type=float, default=0.01)
+    parser.add_argument("--entropy-coefficient", type=float, help="Override saved entropy on resume")
     parser.add_argument("--value-coefficient", type=float, default=0.5)
     parser.add_argument("--max-grad-norm", type=float, default=0.5)
     parser.add_argument("--checkpoint-frequency", type=int, default=100_000)
@@ -293,6 +290,8 @@ def parse_args():
     parser.add_argument("--seed", type=int, default=61)
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
+    if args.vec_env == "subproc" and args.external_probability > 0.0:
+        parser.error("--vec-env subproc requires --external-probability 0")
     if args.n_envs < 1:
         parser.error("--n-envs must be at least 1")
     if args.batch_size > args.n_envs * args.n_steps:

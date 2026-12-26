@@ -196,8 +196,10 @@ python src/ppo_boxing.py \
   --output checkpoints/ppo_random_1m
 ```
 
-External PyTorch opponents stay on `--vec-env dummy` so CUDA models are not
-created inside environment subprocesses.
+Keep `--vec-env dummy` for external agents. The subprocess mode requires
+`--external-probability 0` and runs only random opponents. Use `--start-method spawn`
+on Windows. On resume, an explicit `--learning-rate` or `--entropy-coefficient`
+overrides the saved value. Omitted options retain the checkpoint settings.
 
 ## Algorithm
 
