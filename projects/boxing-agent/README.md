@@ -100,7 +100,8 @@ input-shape behavior. They do not require Atari ROMs.
   leaving the official environment unchanged.
 
 See [docs/method.md](docs/method.md) for the model equation, architecture, and
-known limitations.
+known limitations. The [selection record](docs/selection.md) links the
+submitted state dict to its training run and reports the two-role evaluation.
 
 ## Scope and Attribution
 

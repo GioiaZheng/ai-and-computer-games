@@ -38,9 +38,11 @@ def export(first_model_path: Path, second_model_path: Path, output_directory: Pa
             )
     weights = policy_weights(first_model, "first")
     weights.update(policy_weights(second_model, "second"))
+    if output_directory.resolve() == Path(__file__).resolve().parents[1] / "submission":
+        raise ValueError("Choose a separate output directory to preserve the submitted agent.")
     output_directory.mkdir(parents=True, exist_ok=True)
     torch.save(weights, output_directory / "weights.pt")
-    template = Path(__file__).resolve().parents[1] / "submission" / "dual_agent.py"
+    template = Path(__file__).resolve().parents[1] / "submission" / "agent.py"
     shutil.copy2(template, output_directory / "agent.py")
     print(f"Exported role-specialized tournament agent to {output_directory}")
 

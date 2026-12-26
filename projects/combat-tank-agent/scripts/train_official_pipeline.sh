@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
-conda activate boxing-ppo
 
 python -m src.official_environment
 python -m src.train_official_ppo \

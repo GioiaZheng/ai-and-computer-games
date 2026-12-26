@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-repo="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$(dirname "$0")/.."
 base="checkpoints/official-pipeline-selfplay/official_pipeline_selfplay_250000_steps.zip"
 stamp="$(date +%Y%m%d_%H%M%S)"
 output_dir="logs/final_candidate_selection_${stamp}"
 
-cd "$repo"
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
-conda activate boxing-ppo
 mkdir -p "$output_dir"
 
 evaluate_candidate() {

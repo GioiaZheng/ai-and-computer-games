@@ -31,9 +31,11 @@ def export(model_path: Path, output_directory: Path):
         "action_head.weight": source["action_net.weight"],
         "action_head.bias": source["action_net.bias"],
     }
+    if output_directory.resolve() == Path(__file__).resolve().parents[1] / "submission":
+        raise ValueError("Choose a separate output directory to preserve the submitted agent.")
     output_directory.mkdir(parents=True, exist_ok=True)
     torch.save(weights, output_directory / "weights.pt")
-    template = Path(__file__).resolve().parents[1] / "submission" / "agent.py"
+    template = Path(__file__).with_name("single_agent_template.py")
     shutil.copy2(template, output_directory / "agent.py")
     print(f"Exported tournament agent to {output_directory}")
 

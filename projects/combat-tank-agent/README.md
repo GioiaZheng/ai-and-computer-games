@@ -57,7 +57,7 @@ selection use the official `+1` hit and `-1` received-hit rewards.
 
 ```bash
 conda activate boxing-ppo
-pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 ```
 
 ## Reproduce the environment
@@ -129,6 +129,16 @@ submission/
 `agent.py` detects the controlled role from the SuperSuit agent-indicator
 planes and selects the corresponding policy head. CUDA is used when available,
 with CPU inference as a fallback.
+
+Run the published agent against a random opponent from the project directory.
+This evaluation uses the exported weights directly.
+
+```bash
+python -m src.evaluate_official_submission --agent-directory submission --games-per-role 5
+```
+
+[Checkpoint selection and export](docs/selection.md) records the source models,
+per-game scores, and commands for recreating the two-role export.
 
 ## Verified Baselines
 

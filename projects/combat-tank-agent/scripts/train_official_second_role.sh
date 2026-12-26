@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
-conda activate boxing-ppo
 
 BEST_MODEL=checkpoints/official-pipeline-selfplay/official_pipeline_selfplay_250000_steps.zip
 
