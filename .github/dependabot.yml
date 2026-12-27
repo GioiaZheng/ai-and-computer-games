@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /projects/pommerman-agent
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      # Python 3.8 is required by the archived Playground setup.
+      - dependency-name: requests
+        versions: [">=2.32.5"]
+      - dependency-name: pytest
+        versions: [">=8.4.0"]
+      - dependency-name: pillow
+        versions: [">=11.0.0"]
+      # Flask 1.1.4 requires Jinja2 <3 and the pinned Click/itsdangerous stack.
+      - dependency-name: jinja2
+        versions: [">=3.0.0"]
+      - dependency-name: flask
+        versions: [">=2.0.0"]
