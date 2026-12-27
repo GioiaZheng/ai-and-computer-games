@@ -11,14 +11,10 @@ through all four spawn positions.
 
 ## Maintenance Status
 
-This directory is preserved as a legacy coursework and reproducibility
-artifact. Its tested setup intentionally pins Python 3.8 and an older
-Pommerman/Gym dependency stack; Python 3.8 and several pinned packages are no
-longer supported upstream. The environment is not maintained for production
-use or for processing untrusted inputs. Reproducing the historical experiment
-should be done in an isolated environment. A supported upgrade requires a
-coordinated Python and dependency migration with end-to-end validation rather
-than independent package updates.
+The current coursework setup uses Python 3.11 for headless training and
+evaluation. The [historical Python 3.8 setup](https://github.com/GioiaZheng/ai-and-computer-games/tree/72662ebf22c69b8211c3c11fd658911b8fe5f2c8/projects/pommerman-agent)
+is available for reproducing the initial baseline in an isolated environment.
+Use trusted inputs for these experiments.
 
 ## Sources and Attribution
 
@@ -82,36 +78,36 @@ PPO 对局数，并持续监控四个出生位、炸弹动作使用率和对 `Si
 
 ## WSL Setup
 
-The official Playground still targets legacy Gym APIs, so this project uses a
-separate Python 3.8 environment. It does not modify the Boxing or Combat Tank
-environments.
+From the repository root in WSL, create the separate `pommerman311` Conda
+environment. The script checks the Python version before installing packages.
 
 ```bash
-cd /mnt/c/Users/gioia.zheng/Desktop/ai-and-computer-games/projects/pommerman-agent
+cd projects/pommerman-agent
 bash scripts/setup_wsl.sh
+conda activate pommerman311
 ```
 
-The script pins the tested dependency set, installs CUDA-enabled PyTorch, clones
-the official Playground at commit `5315f6d`, and installs it under the ignored
-`.vendor/` directory.
+The script installs CUDA-enabled PyTorch and checks dependencies with
+`pip check`. It clones Playground at commit `5315f6d` into
+`.vendor/playground-py311` and applies the [compatibility patch](scripts/playground-py311.patch)
+before installing the package. The patch adapts import error handling for Gym
+0.17.3, converts the wall coordinates to a sequence for Python 3.11 sampling,
+and aligns the package metadata with the project's runtime dependencies.
 
 ## Train
 
 ```bash
-conda activate pommerman
-cd /mnt/c/Users/gioia.zheng/Desktop/ai-and-computer-games/projects/pommerman-agent
-
 python -m src.train_bc \
   --episodes 100 \
   --device cuda \
-  --checkpoint checkpoints/bc_policy.pt
+  --checkpoint checkpoints/py311/bc_policy.pt
 
 python -m src.train_ppo \
   --episodes 1000 \
   --opponent mixed \
   --device cuda \
-  --load checkpoints/bc_policy.pt \
-  --checkpoint checkpoints/ppo_policy.pt
+  --load checkpoints/py311/bc_policy.pt \
+  --checkpoint checkpoints/py311/ppo_policy.pt
 ```
 
 Or run both stages with `bash scripts/train_quickstart.sh`.
@@ -120,7 +116,7 @@ Or run both stages with `bash scripts/train_quickstart.sh`.
 
 ```bash
 python -m src.evaluate \
-  --model checkpoints/ppo_policy.pt \
+  --model checkpoints/py311/ppo_policy.pt \
   --opponent simple \
   --games-per-role 5 \
   --device cuda
