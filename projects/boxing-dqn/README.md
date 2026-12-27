@@ -183,6 +183,24 @@ python src/ppo_boxing.py \
   --output checkpoints/ppo_pool_300000
 ```
 
+For a random-opponent phase, CPU environment simulation can run in parallel:
+
+```bash
+python src/ppo_boxing.py \
+  --resume checkpoints/ppo_pool_300000.zip \
+  --external-probability 0 \
+  --vec-env subproc \
+  --n-envs 6 \
+  --entropy-coefficient 0.002 \
+  --timesteps 700000 \
+  --output checkpoints/ppo_random_1m
+```
+
+Keep `--vec-env dummy` for external agents. The subprocess mode requires
+`--external-probability 0` and runs only random opponents. Use `--start-method spawn`
+on Windows. On resume, an explicit `--learning-rate` or `--entropy-coefficient`
+overrides the saved value. Omitted options retain the checkpoint settings.
+
 ## Algorithm
 
 The learner combines:
